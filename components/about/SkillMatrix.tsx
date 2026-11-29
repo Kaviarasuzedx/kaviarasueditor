@@ -5,30 +5,78 @@ import { creativeSkills, type SkillIcon } from "@/data/about";
 import { Reveal } from "@/components/sections/Reveal";
 import styles from "./SkillMatrix.module.css";
 
-const swatches = ["#394c50", "#8c9b8c", "#d9c6a1", "#b68953", "#745037"];
+const shots = [
+  { name: "Wide", framing: styles.wideShot },
+  { name: "Medium", framing: styles.mediumShot },
+  { name: "Close-up", framing: styles.closeShot },
+];
+
+const editTracks = [
+  { name: "V2", clips: [30, 23, 36] },
+  { name: "V1", clips: [20, 34, 16, 24] },
+  { name: "A1", clips: [54, 39] },
+];
+
+// Fixed pixel heights keep the waveform identical during server rendering and hydration.
+const waveformHeights = [
+  8, 110, 33, 91, 47, 60, 43, 28, 20, 10, 31, 14, 66, 16,
+  91, 42, 97, 69, 84, 86, 58, 85, 29, 64, 10, 30, 9, 23,
+  23, 50, 53, 60, 84, 51, 106, 28, 111, 15, 95, 33, 65,
+];
+
+function Shot({ framing }: { framing: string }) {
+  return <span className={`${styles.shot} ${framing}`}><i className={styles.subject} /></span>;
+}
 
 function SkillArt({ type }: { type: SkillIcon }) {
   switch (type) {
     case "cut":
       return (
-        <div className={styles.timeline}>
-          <div className={styles.playhead} />
-          {Array.from({ length: 6 }, (_, track) => (
-            <div className={styles.track} key={track}>
-              {Array.from({ length: 4 }, (_, clip) => (
-                <i key={clip} style={{ width: `${10 + ((track * 13 + clip * 17) % 24)}%` }} />
-              ))}
+        <div className={styles.workspace}>
+          <div className={styles.toolbar}><span>Sequence 01</span><span>00:00:12:08</span></div>
+          <div className={styles.editPanels}>
+            <div className={styles.mediaBin}>
+              <span>Media</span>
+              <div>{shots.map(({ name, framing }) => <Shot key={name} framing={framing} />)}</div>
             </div>
-          ))}
+            <div className={styles.monitor}>
+              <Shot framing={styles.mediumShot} />
+              <span className={styles.transport}>|◂&ensp; ▶ &ensp;▸|</span>
+            </div>
+            <div className={styles.meters}><i /><i /></div>
+          </div>
+          <div className={styles.timeline}>
+            <div className={styles.ruler} />
+            <div className={styles.playhead} />
+            {editTracks.map(({ name, clips }) => (
+              <div className={styles.track} key={name}>
+                <span>{name}</span>
+                {clips.map((width, index) => <i key={index} style={{ flexBasis: `${width}%` }} />)}
+              </div>
+            ))}
+          </div>
         </div>
       );
     case "palette":
-      return <div className={styles.colors}>{swatches.map(color => <i key={color} style={{ backgroundColor: color }} />)}</div>;
+      return (
+        <div className={`${styles.workspace} ${styles.grading}`}>
+          <div className={styles.toolbar}><span>Color grade</span><span>RGB</span></div>
+          <div className={styles.gradePanels}>
+            <div className={styles.gradePreview}><Shot framing={styles.mediumShot} /></div>
+            <div className={styles.scope}><i /><i /><i /></div>
+          </div>
+          <div className={styles.wheels}>
+            {["Shadows", "Midtones", "Highlights"].map(range => (
+              <div key={range}><i /><span>{range}</span></div>
+            ))}
+          </div>
+        </div>
+      );
     case "audio":
       return (
         <div className={styles.wave}>
-          {Array.from({ length: 41 }, (_, bar) => (
-            <i key={bar} style={{ height: 8 + Math.abs(Math.sin(bar * 1.7) * Math.cos(bar * 0.18)) * 105, animationDelay: `${(bar % 9) * 80}ms` }} />
+          {waveformHeights.map((height, index) => (
+            <i key={index} style={{ height, animationDelay: `${(index % 9) * 80}ms` }} />
           ))}
         </div>
       );
@@ -37,9 +85,15 @@ function SkillArt({ type }: { type: SkillIcon }) {
     case "story":
       return (
         <div className={styles.boards}>
-          {Array.from({ length: 3 }, (_, board) => (
-            <div className={styles.board} key={board}><div className={styles.frame} /><i /><i /></div>
-          ))}
+          <span>Shot sequence</span>
+          <div className={styles.boardRow}>
+            {shots.map(({ name, framing }, index) => (
+              <div className={styles.board} key={name}>
+                <Shot framing={framing} />
+                <span>{index + 1} / {name}</span>
+              </div>
+            ))}
+          </div>
         </div>
       );
   }
@@ -72,7 +126,7 @@ export function SkillMatrix() {
       for (const entry of entries) entry.target.toggleAttribute("data-craft-playing", entry.isIntersecting);
     });
 
-    grid.current.querySelectorAll('[data-craft-tile="cut"], [data-craft-tile="audio"]').forEach(tile => observer.observe(tile));
+    grid.current.querySelectorAll("[data-craft-tile]").forEach(tile => observer.observe(tile));
     return () => observer.disconnect();
   }, []);
 

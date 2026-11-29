@@ -1,11 +1,14 @@
 import { contactLinks, safeSocialUrl } from "@/lib/contact-links";
 import { ContactLogoDock } from "./ContactLogoDock";
 
+const gmailComposeUrl = new URL("https://mail.google.com/mail/");
+gmailComposeUrl.search = new URLSearchParams({ view: "cm", fs: "1", to: contactLinks.email }).toString();
+
 const socialLinks = [
   { logo: "discord", url: safeSocialUrl(contactLinks.discord), label: "Discord profile" },
   { logo: "instagram", url: safeSocialUrl(contactLinks.instagram), label: "Instagram profile" },
   { logo: "telegram", url: safeSocialUrl(contactLinks.telegram), label: "Telegram profile" },
-  { logo: "gmail", url: contactLinks.email ? `mailto:${contactLinks.email}` : "", label: "Email" },
+  { logo: "gmail", url: gmailComposeUrl.href, label: "Compose email in Gmail" },
   { logo: "linkedin", url: safeSocialUrl(contactLinks.linkedin), label: "LinkedIn profile" },
   { logo: "x-black", url: safeSocialUrl(contactLinks.x), label: "X profile" },
 ];

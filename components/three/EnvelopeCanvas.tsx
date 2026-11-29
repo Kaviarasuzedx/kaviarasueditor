@@ -1,6 +1,7 @@
 "use client";
 
 import { Canvas, useThree } from "@react-three/fiber";
+import type { MotionValue } from "framer-motion";
 import { Suspense, useEffect } from "react";
 import { Envelope } from "./Envelope";
 
@@ -15,7 +16,7 @@ function ResponsiveCamera() {
   return null;
 }
 
-export default function EnvelopeCanvas({ onReady }: { onReady: () => void }) {
+export default function EnvelopeCanvas({ onReady, scrollProgress }: { onReady: () => void; scrollProgress: MotionValue<number> }) {
   return (
     <Canvas
       aria-hidden="true"
@@ -30,7 +31,7 @@ export default function EnvelopeCanvas({ onReady }: { onReady: () => void }) {
       <ambientLight intensity={2.2} />
       <directionalLight position={[3, 4, 6]} intensity={3.8} color="#fff3da" />
       <pointLight position={[-3, -2, 4]} intensity={45} distance={12} color="#ffb800" />
-      <Suspense fallback={null}><Envelope /></Suspense>
+      <Suspense fallback={null}><Envelope scrollProgress={scrollProgress} /></Suspense>
     </Canvas>
   );
 }

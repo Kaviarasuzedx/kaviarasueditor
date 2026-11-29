@@ -2,6 +2,7 @@
 
 import { Float } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
+import type { MotionValue } from "framer-motion";
 import { useMemo, useRef } from "react";
 import { CanvasTexture, DoubleSide, Group, MathUtils, Shape, SRGBColorSpace } from "three";
 
@@ -19,11 +20,12 @@ function easeOutCubic(progress: number) {
 }
 
 /** Entire envelope is procedural: no GLTF models, web fonts or heavy textures. */
-export function Envelope() {
+export function Envelope({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
   const mainRef = useRef<Group>(null);
   const flapRef = useRef<Group>(null);
   const letterRef = useRef<Group>(null);
   const openingTime = useRef(0);
+  const scrollLift = useRef(0);
   const letterTexture = useMemo(() => {
     const canvas = document.createElement("canvas");
     canvas.width = 1024;
@@ -42,7 +44,7 @@ export function Envelope() {
     context.fillRect(74, 270, 300, 3);
     context.fillStyle = "#3c392f";
     context.font = "500 31px system-ui, sans-serif";
-    context.fillText("kaviarasu6380@gmail.com", 74, 345);
+    context.fillText("velmorstudio2025@gmail.com", 74, 345);
     context.fillStyle = "#8c806b";
     context.font = "500 24px system-ui, sans-serif";
     context.fillText("PONDICHERRY, INDIA", 74, 405);
@@ -76,7 +78,8 @@ export function Envelope() {
     const letterSettle = letterSettleTime > 0
       ? Math.sin(letterSettleTime * 14) * Math.exp(-letterSettleTime * 7) * 0.014
       : 0;
-    if (letterRef.current) letterRef.current.position.y = 0.35 * easeOutCubic(letterProgress) + letterSettle;
+    scrollLift.current = MathUtils.damp(scrollLift.current, scrollProgress.get() * 0.88, 14, delta);
+    if (letterRef.current) letterRef.current.position.y = (0.35 + scrollLift.current) * easeOutCubic(letterProgress) + letterSettle;
 
   });
 

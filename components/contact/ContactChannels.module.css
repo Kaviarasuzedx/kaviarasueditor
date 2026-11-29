@@ -103,6 +103,10 @@
   outline-offset: 2px;
 }
 
+@media (width < 768px) {
+  .link { --glass: 0; }
+}
+
 @media (hover: hover) {
   .link:hover { --glass: 0; }
 }
