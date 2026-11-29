@@ -14,14 +14,24 @@ export const PROJECT_TYPES = [
 
 export const CONTACT_CAPTCHA_ACTION = "contact";
 
-export const BUDGET_OPTIONS = [
+export const INR_BUDGET_OPTIONS = [
   "Under ₹10,000",
   "₹10,000–₹25,000",
   "₹25,000–₹50,000",
   "₹50,000–₹1,00,000",
   "₹1,00,000+",
-  "Let's discuss",
 ] as const;
+
+export const USD_BUDGET_OPTIONS = [
+  "Under US$100",
+  "US$100–US$250",
+  "US$250–US$500",
+  "US$500–US$1,000",
+  "US$1,000+",
+] as const;
+
+export const DISCUSS_BUDGET = "Let's discuss";
+export const BUDGET_OPTIONS = [...INR_BUDGET_OPTIONS, DISCUSS_BUDGET, ...USD_BUDGET_OPTIONS] as const;
 
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 export type Budget = (typeof BUDGET_OPTIONS)[number];

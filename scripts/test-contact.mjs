@@ -9,7 +9,8 @@ import {
   EMPTY_CONTACT,
   CONTACT_CAPTCHA_ACTION,
   PROJECT_TYPES,
-  BUDGET_OPTIONS,
+  INR_BUDGET_OPTIONS,
+  USD_BUDGET_OPTIONS,
   parseContactPayload,
   validateContactFields,
 } from "../lib/contact.ts";
@@ -19,7 +20,7 @@ const valid = {
   name: "Test Client",
   email: "contact@example.com",
   projectType: PROJECT_TYPES[0],
-  budget: BUDGET_OPTIONS[1],
+  budget: INR_BUDGET_OPTIONS[1],
   message: "We need a 30-second campaign edit for our brand.",
   consent: true,
 };
@@ -99,7 +100,13 @@ try {
   assert.equal(payload.reply_to, "contact@example.com");
   assert.equal(payload.to[0], "owner@portfolio.example");
   assert.match(payload.text, /30-second campaign/);
+  assert.ok(payload.text.includes(`Budget: ${verifiedForm.budget}\n`));
   assert.doesNotMatch(payload.text, /mock-turnstile-token/);
+
+  const usdBudget = USD_BUDGET_OPTIONS[2];
+  const usdInquiry = await POST(request({ ...verifiedForm, budget: usdBudget }, { "x-real-ip": "198.51.100.14" }));
+  assert.equal(usdInquiry.status, 200);
+  assert.ok(JSON.parse(sent[1].options.body).text.includes(`Budget: ${usdBudget}\n`));
 
   mailStatus = 401;
   assert.equal((await POST(request(verifiedForm, { "x-real-ip": "198.51.100.12" }))).status, 502);
@@ -114,9 +121,9 @@ try {
   }
   verificationResult = new Response(null, { status: 503 });
   assert.equal((await POST(request(verifiedForm, { "x-real-ip": "198.51.100.13" }))).status, 503);
-  assert.equal(sent.length, 2, "CAPTCHA failures must prevent email delivery");
+  assert.equal(sent.length, 3, "CAPTCHA failures must prevent email delivery");
 } finally {
   globalThis.fetch = originalFetch;
 }
-console.log("API: 12 cases passed, including required CAPTCHA, rejected or reused tokens, hostname and action checks, and provider failures");
+console.log("API: 13 cases passed, including INR and USD budgets, CAPTCHA checks, and provider failures");
 console.log("No real email was sent.");

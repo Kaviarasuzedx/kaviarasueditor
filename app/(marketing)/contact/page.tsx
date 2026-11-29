@@ -59,10 +59,10 @@ export default function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="eyebrow">Your next collaboration</p>
-              <h2 className="section-title mt-5">Great work starts with <span className="text-accent">the brief.</span></h2>
+              <p className="eyebrow">Global clients welcome</p>
+              <h2 className="section-title mt-5">Video editing, <span className="text-accent">delivered worldwide.</span></h2>
               <p className="mt-7 max-w-md text-base leading-8 text-secondary">
-                Whether you&apos;re an agency, a creator or a brand, the edit starts with understanding what your story needs to do—not just how it should look.
+                I work remotely with brands, creators, and agencies. Share your brief, and I&apos;ll shape the edit around what your story needs to do.
               </p>
             </Reveal>
             <div className="mt-11 space-y-6">

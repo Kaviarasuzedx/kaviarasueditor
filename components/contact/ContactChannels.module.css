@@ -79,6 +79,10 @@
   pointer-events: none;
 }
 
+.link[href] .mark {
+  pointer-events: auto;
+}
+
 .logo {
   position: absolute;
   top: 50%;

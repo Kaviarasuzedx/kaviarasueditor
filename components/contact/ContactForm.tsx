@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
 import { ContactCaptcha } from "./ContactCaptcha";
 import {
-  BUDGET_OPTIONS, EMPTY_CONTACT, PROJECT_TYPES, validateContactFields,
+  DISCUSS_BUDGET, EMPTY_CONTACT, INR_BUDGET_OPTIONS, PROJECT_TYPES, USD_BUDGET_OPTIONS, validateContactFields,
   type ContactErrors, type ContactField, type ContactFields,
 } from "@/lib/contact";
 
@@ -122,6 +122,9 @@ export function ContactForm() {
         <div>
           <p className="eyebrow">Tell me the story</p>
           <h2 className="mt-3 font-display text-2xl font-semibold tracking-display sm:text-3xl">Let&apos;s make something great.</h2>
+          <p className="mt-2 text-sm leading-6 text-secondary">
+            Share your brief and choose a budget in INR or USD.
+          </p>
           <p className="mt-2 text-sm leading-6 text-secondary">Fields marked <span className="text-accent">*</span> are required.</p>
         </div>
         <span className="hidden rounded-full border border-accent/20 bg-accent/5 p-3 text-accent sm:block" aria-hidden="true"><ArrowUpRight size={24} /></span>
@@ -142,7 +145,13 @@ export function ContactForm() {
           <label htmlFor="budget" className="block text-sm font-medium">Estimated budget <span aria-hidden="true" className="text-accent">*</span></label>
           <select id="budget" name="budget" required value={values.budget} onChange={(event) => update("budget", event.target.value)} onBlur={() => blur("budget")} className={fieldClass} aria-invalid={Boolean(errors.budget)} aria-describedby={errors.budget ? "budget-error" : undefined} disabled={status === "sending"}>
             <option value="" disabled>Choose a range</option>
-            {BUDGET_OPTIONS.map((choice) => <option key={choice} value={choice}>{choice}</option>)}
+            <optgroup label="Indian rupees (INR)">
+              {INR_BUDGET_OPTIONS.map((choice) => <option key={choice} value={choice}>{choice}</option>)}
+            </optgroup>
+            <optgroup label="US dollars (USD)">
+              {USD_BUDGET_OPTIONS.map((choice) => <option key={choice} value={choice}>{choice}</option>)}
+            </optgroup>
+            <option value={DISCUSS_BUDGET}>{DISCUSS_BUDGET}</option>
           </select>
           {errors.budget && <p id="budget-error" role="alert" className="text-xs text-red-300">{errors.budget}</p>}
         </div>
