@@ -1,7 +1,7 @@
 /** Public contact points. Optional, unconfigured destinations remain non-clickable. */
 export const contactLinks = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "velmorstudio2025@gmail.com",
-  telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL?.trim() || "https://t.me/kavi200121",
+  telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL?.trim() || "https://telegram.me/kavi200121",
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() ?? "",
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() ?? "",
   discord: process.env.NEXT_PUBLIC_DISCORD_URL?.trim() ?? "",
