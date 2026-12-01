@@ -13,8 +13,6 @@ const routes = [
   ["services", "app/(marketing)/services"],
   ["contact", "app/(marketing)/contact"],
 ];
-const url = new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000");
-assert(["http:", "https:"].includes(url.protocol), "Invalid site URL protocol");
 const assets = [];
 for (const [route, directory] of routes) {
   const page = route ? `${directory}/page.tsx` : "app/(marketing)/page.tsx";
@@ -35,7 +33,7 @@ for (const file of ["app/sitemap.ts", "app/robots.ts", "app/manifest.ts", "app/i
   assert(existsSync(join(root, file)), `Missing release file: ${file}`);
 }
 assert(/disallow:\s*"\/"/.test(read("app/robots.ts")), "Missing safe preview robots rule");
-assert(/isPublicSiteConfigured/.test(read("app/robots.ts")), "Robots must be domain-aware");
+assert(/isIndexableDeployment/.test(read("app/robots.ts")), "Robots must distinguish production from preview");
 assert(/canonical/.test(read("lib/seo.ts")), "Missing canonical URL metadata");
 assert(/metadataBase/.test(read("app/layout.tsx")), "Missing metadataBase");
 assert(/prefers-reduced-motion/.test(read("app/globals.css")), "Reduced-motion stylesheet rule missing");

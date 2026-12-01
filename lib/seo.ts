@@ -1,59 +1,95 @@
 import type { Metadata } from "next";
+import { contactLinks, safeSocialUrl } from "./contact-links";
 
+export const siteUrl = "https://www.kaviarasu.studio/";
 export const siteName = "Kaviarasu";
-export const siteTitle = "Video Editor in Pondicherry | Kaviarasu – Freelance Video Editor & Motion Designer";
-export const siteDescription = "Looking for a professional video editor in Pondicherry? Kaviarasu specializes in cinematic video editing, Instagram Reels, YouTube videos, commercials, social media ads, motion graphics, sound design and color grading.";
+export const siteTitle = "Kaviarasu | Professional Video Editor";
+export const siteDescription = "Kaviarasu is a professional video editor creating cinematic videos, YouTube content, reels, and social media videos for brands, agencies, and creators.";
 
-/** Require an explicit real HTTPS domain before inviting search indexing. */
-export function getSiteUrl(): URL {
-  const value = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
-  try {
-    const url = new URL(value);
-    if (!(["http:", "https:"].includes(url.protocol))) return new URL("http://localhost:3000");
-    return new URL(url.origin);
-  } catch {
-    return new URL("http://localhost:3000");
-  }
+export function isIndexableDeployment(): boolean {
+  return process.env.NODE_ENV === "production" &&
+    (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
 }
 
-export function isPublicSiteConfigured(): boolean {
-  const url = getSiteUrl();
-  const host = url.hostname.toLowerCase();
-  return Boolean(process.env.NEXT_PUBLIC_SITE_URL?.trim()) &&
-    url.protocol === "https:" &&
-    host !== "localhost" && host !== "127.0.0.1" && host !== "0.0.0.0" &&
-    !host.endsWith(".example") && !host.endsWith(".test") && !host.endsWith(".local");
-}
+export const pages = ["/", "/work", "/about", "/services", "/contact"] as const;
 
-export const pages = [
-  { path: "/", label: "Home", description: "Cinematic video editing and motion design for brands, agencies, and creators.", priority: 1 },
-  { path: "/work", label: "Work", description: "View Kaviarasu's editing specialties and clearly marked illustrative concepts.", priority: 0.9 },
-  { path: "/about", label: "About", description: "Meet Kaviarasu and discover the story-first editing process and creative tools.", priority: 0.7 },
-  { path: "/services", label: "Services", description: "Commercials, social video, YouTube edits, sound design, and motion graphics.", priority: 0.85 },
-  { path: "/contact", label: "Contact", description: "Send a project inquiry to Kaviarasu for video editing and motion design.", priority: 0.8 },
-] as const;
+const xHandle = /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/([\w]{1,15})\/?$/i.exec(safeSocialUrl(contactLinks.x) ?? "")?.[1];
 
-export function pageMetadata(path: (typeof pages)[number]["path"], title: string, description: string): Metadata {
-  const publicSite = isPublicSiteConfigured();
-  const socialTitle = title.startsWith("Kaviarasu") || title.includes("| Kaviarasu")
-    ? title
-    : `${title} | Kaviarasu`;
+export function pageMetadata(path: (typeof pages)[number], title: string, description: string): Metadata {
+  const url = new URL(path, siteUrl).href;
+  const home = path === "/";
+  const socialTitle = home ? title : `${title} | ${siteName}`;
+  const previewAlt = "Kaviarasu’s video editing portfolio, illustrated with a clapperboard";
   return {
-    title,
+    title: home ? { absolute: title } : title,
     description,
-    ...(publicSite ? { alternates: { canonical: path } } : {}),
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
       locale: "en_IN",
       siteName,
       title: socialTitle,
       description,
-      ...(publicSite ? { url: path } : {}),
+      url,
+      ...(home && { images: [{ url: new URL("opengraph-image.png", siteUrl), width: 1200, height: 630, alt: previewAlt }] }),
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
+      ...(xHandle && { creator: `@${xHandle}` }),
+      ...(home && { images: [{ url: new URL("twitter-image.png", siteUrl), alt: previewAlt }] }),
     },
   };
 }
+
+const personId = `${siteUrl}#creator`;
+const websiteId = `${siteUrl}#website`;
+const fiverr = safeSocialUrl(contactLinks.fiverr);
+// Fiverr short links can point to gigs and do not identify a seller profile.
+const fiverrProfile = fiverr && /^https:\/\/(?:www\.)?fiverr\.com\/[\w-]+\/?$/i.test(fiverr) ? fiverr : null;
+const sameAs = [...new Set([
+  safeSocialUrl(contactLinks.instagram),
+  safeSocialUrl(contactLinks.linkedin),
+  safeSocialUrl(contactLinks.youtube),
+  fiverrProfile,
+  safeSocialUrl(contactLinks.telegram),
+  safeSocialUrl(contactLinks.x),
+  safeSocialUrl(contactLinks.github),
+].filter(Boolean))];
+
+export const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: siteName,
+      jobTitle: "Video Editor",
+      url: siteUrl,
+      description: siteDescription,
+      knowsAbout: ["Video Editing", "Adobe Premiere Pro", "Adobe After Effects", "Motion Graphics", "Sound Design", "Commercial Video Production"],
+      ...(sameAs.length > 0 && { sameAs }),
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      name: siteName,
+      alternateName: "Kaviarasu Portfolio",
+      url: siteUrl,
+      description: siteDescription,
+      author: { "@id": personId },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${siteUrl}#webpage`,
+      url: siteUrl,
+      name: siteTitle,
+      description: siteDescription,
+      isPartOf: { "@id": websiteId },
+      mainEntity: { "@id": personId },
+      inLanguage: "en-IN",
+    },
+  ],
+};

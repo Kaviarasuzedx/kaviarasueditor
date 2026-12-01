@@ -47,13 +47,14 @@ npm start
 
 ## Release / SEO setup
 
-Set **`NEXT_PUBLIC_SITE_URL=https://your-actual-domain.com`** at build/deploy time. Do not keep the example `localhost` URL in a live deployment. The site intentionally sets `noindex` metadata and `robots.txt: Disallow: /` until an explicit non-placeholder **HTTPS** domain is configured. This protects unfinished demo content from accidental indexing. Once configured, `app/sitemap.ts` publishes all five routes, while `app/robots.ts` allows public pages and excludes `/api/`.
+The canonical origin is `https://www.kaviarasu.studio/`, defined in `lib/seo.ts`. Production builds expose all five pages in `/sitemap.xml` and allow crawlers to reach public pages and assets. Vercel Preview and development builds use `noindex` and block crawling in `/robots.txt`. `NEXT_PUBLIC_SITE_URL` is an optional allowed origin for contact form submissions. On Vercel, it can be set to `https://www.kaviarasu.studio` in Production.
 
 The project includes:
 
 - **Five unique OpenGraph preview images** at 1200×630 (plus corresponding Twitter versions), generated in the matching dark/amber visual language.
 - **Favicon SVG** and branded 180×180 PNG Apple touch icon, plus `app/manifest.ts`.
-- Route-specific descriptions, canonical paths, social metadata, and **Person/WebSite JSON-LD** with verified-only facts (no fabricated reviews or client lists).
+- Route-specific descriptions, canonical URLs, social metadata, and linked **Person, WebSite, and WebPage JSON-LD** on the homepage.
+- The contact page and structured data share the configured `NEXT_PUBLIC_YOUTUBE_URL`. A direct seller profile in `NEXT_PUBLIC_FIVERR_URL` can also appear in `sameAs`.
 - Default security headers (`nosniff`, frame protection, restricted browser feature permissions and conservative referrer policy).
 - Route fade transitions with reduced-motion opt-out; desktop-only motion cursor; Lenis smooth scroll; navigation announcements, keyboard focus and accessible error boundaries.
 
