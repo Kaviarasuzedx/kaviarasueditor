@@ -1,4 +1,4 @@
-"""Generate static 1200×630 OpenGraph/Twitter PNGs and the apple icon.
+"""Generate static 1200×630 OpenGraph/Twitter PNGs.
 
 Optional authoring utility. Requires Pillow: python -m pip install Pillow
 Next.js itself does NOT depend on Python or Pillow; generated assets are committed.
@@ -80,12 +80,3 @@ for dirname,chapter,line1,line2,subtitle in pages:
     path=ROOT/dirname/'opengraph-image.png'
     draw_og(path,chapter,line1,line2,subtitle)
     print(path.relative_to(ROOT),path.stat().st_size)
-
-icon=Image.new('RGBA',(180*3,180*3),'#0A0A0A')
-d=ImageDraw.Draw(icon)
-d.rounded_rectangle((0,0,540,540),radius=116,fill='#0A0A0A')
-d.line([(140,106),(140,430)],fill=WHITE,width=56)
-d.line([(171,277),(354,106)],fill=WHITE,width=56)
-d.line([(171,277),(357,430)],fill=WHITE,width=56)
-d.ellipse((387,388,464,465),fill=AMBER)
-icon.resize((180,180),Image.Resampling.LANCZOS).save(ROOT/'app'/'apple-icon.png',optimize=True)

@@ -52,7 +52,7 @@ The canonical origin is `https://www.kaviarasu.studio/`, defined in `lib/seo.ts`
 The project includes:
 
 - **Five unique OpenGraph preview images** at 1200×630 (plus corresponding Twitter versions), generated in the matching dark/amber visual language.
-- **Favicon SVG** and branded 180×180 PNG Apple touch icon, plus `app/manifest.ts`.
+- **Branded favicons** (`/icon.png` and `/favicon.ico`) and a 180×180 PNG Apple touch icon, derived from `logo/kaviarasu-studio.svg`.
 - Route-specific descriptions, canonical URLs, social metadata, and linked **Person, WebSite, and WebPage JSON-LD** on the homepage.
 - The contact page and structured data share the configured `NEXT_PUBLIC_YOUTUBE_URL`. A direct seller profile in `NEXT_PUBLIC_FIVERR_URL` can also appear in `sameAs`.
 - Default security headers (`nosniff`, frame protection, restricted browser feature permissions and conservative referrer policy).

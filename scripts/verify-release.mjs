@@ -29,7 +29,7 @@ for (const [route, directory] of routes) {
     assets.push(relative(root, path));
   }
 }
-for (const file of ["app/sitemap.ts", "app/robots.ts", "app/manifest.ts", "app/icon.svg", "app/apple-icon.png", "app/(marketing)/error.tsx", "app/global-error.tsx", "components/motion/PageTransition.tsx", "components/motion/ScrollProgress.tsx", "components/motion/RouteAnnouncer.tsx"]) {
+for (const file of ["app/sitemap.ts", "app/robots.ts", "app/manifest.ts", "app/icon.png", "app/favicon.ico", "app/apple-icon.png", "app/(marketing)/error.tsx", "app/global-error.tsx", "components/motion/PageTransition.tsx", "components/motion/ScrollProgress.tsx", "components/motion/RouteAnnouncer.tsx"]) {
   assert(existsSync(join(root, file)), `Missing release file: ${file}`);
 }
 assert(/disallow:\s*"\/"/.test(read("app/robots.ts")), "Missing safe preview robots rule");
