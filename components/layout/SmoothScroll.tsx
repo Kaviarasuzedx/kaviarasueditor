@@ -15,7 +15,7 @@ export function SmoothScroll() {
 
       const scroll = new Lenis({
         autoRaf: true,
-        duration: 0.18,
+        duration: 0.48,
         easing: (progress) => 1 - (1 - progress) ** 3,
         allowNestedScroll: true,
         virtualScroll: ({ event, deltaX, deltaY }) => {

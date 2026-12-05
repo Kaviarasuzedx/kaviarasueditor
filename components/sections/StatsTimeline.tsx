@@ -12,7 +12,8 @@ const framesPerClip = fps * secondsPerClip;
 const waveform = Array.from({ length: 144 }, (_, index) => {
   const envelope = 0.4 + 0.6 * Math.abs(Math.sin(index * 0.093));
   const peak = 3 + envelope * (4 + 14 * Math.abs(Math.sin(index * 1.71) * Math.cos(index * 0.31)));
-  return `M${index * 4 + 2} ${12 - peak / 2}v${peak}`;
+  // Trigonometric results can differ in their last digits across runtimes.
+  return `M${index * 4 + 2} ${(12 - peak / 2).toFixed(3)}v${peak.toFixed(3)}`;
 }).join(" ");
 
 type Metric = { clip: string; value: string; label: string; detail: string };
