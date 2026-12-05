@@ -3,6 +3,15 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: "/icon.svg",
+        destination: "/favicon.ico",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
