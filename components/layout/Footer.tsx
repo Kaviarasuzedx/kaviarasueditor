@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 const nav = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
+  { href: "/ai-technology", label: "AI & Technology" },
   { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -18,7 +19,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-stroke bg-surface">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[340px] w-[80vw] -translate-x-1/2 rounded-full bg-accent/[0.035] blur-[100px]" />
       <div className="site-container relative py-16 sm:py-24">
-        {!['/', '/contact', '/about', '/services'].includes(pathname) && <div className="grid gap-12 border-b border-stroke pb-16 md:grid-cols-12 md:items-end">
+        {!['/', '/contact', '/about', '/ai-technology', '/services'].includes(pathname) && <div className="grid gap-12 border-b border-stroke pb-16 md:grid-cols-12 md:items-end">
           <div className="[container-type:inline-size] md:col-span-8">
             <p className="eyebrow mb-6">Have a story to tell?</p>
             <h2 className="display-title whitespace-nowrap text-[min(7cqw,6.7rem)]">

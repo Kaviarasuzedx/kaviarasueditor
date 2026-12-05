@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { inter } from "@/lib/fonts";
 import { isIndexableDeployment, siteDescription, siteName, siteTitle, siteUrl } from "@/lib/seo";
 import "./globals.css";
-import "lenis/dist/lenis.css";
 
 const indexable = isIndexableDeployment();
 
@@ -41,7 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en-IN" className={inter.variable}>
+    <html lang="en-IN" className={inter.variable} data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" />

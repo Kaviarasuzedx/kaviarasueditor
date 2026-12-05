@@ -24,7 +24,7 @@ export function WorkGallery() {
         <section data-scroll-section aria-labelledby="work-title">
           <div className="mb-12 grid gap-x-10 gap-y-8 lg:grid-cols-12 lg:items-end">
             <div className="[container-type:inline-size] lg:col-span-9">
-              <p className="eyebrow mb-4 sm:mb-5">01 / Selected frames — sample gallery</p>
+              <p className="eyebrow mb-4 sm:mb-5">Selected frames — sample gallery</p>
               <h1 id="work-title" className="display-title max-w-5xl text-[length:min(clamp(3.4rem,10vw,8.75rem),13.4cqi)] leading-[0.89]">
                 Work that<br /><span className="text-gradient whitespace-nowrap">moves people.</span>
               </h1>

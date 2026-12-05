@@ -1,20 +1,21 @@
 # Kaviarasu — Video Editor & Motion Designer
 
-**Final Step 7 release candidate: all seven implementation steps integrated.** A five-page cinematic portfolio for a video editor and motion designer with 2+ years of experience.
+**Final Step 7 release candidate: all seven implementation steps integrated.** A six-page cinematic portfolio for a video editor and motion designer with 2+ years of experience.
 
 > **Release gate:** The complete source, local SVG assets, OG/Twitter previews and contact validation suites have passed static checks. The authoring environment could not reach the npm registry to install Next.js dependencies, so a genuine `next build`, browser QA and Lighthouse measurement are **not verified**. Treat this as a deployable *candidate*, not a tested live site, until the production checklist below passes.
 
 ## Technology
 
-Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3.4, Framer Motion, GSAP (available), React Three Fiber + Drei, Lenis smooth scrolling, `next/font` for Inter, Clash Display via Fontshare. No database; optional Resend REST delivery for the contact form.
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3.4, Framer Motion, GSAP (available), React Three Fiber + Drei, `next/font` for Inter, Clash Display via Fontshare. No database; optional Resend REST delivery for the contact form.
 
-## Five pages
+## Six pages
 
 | URL | Features |
 | --- | --- |
 | `/` | Cinematic hero, lazy low-poly 3D clapperboard, stock-footage demo showreel, services preview, featured creative concepts, animated waveform, capability stats, sample quotes, CTA |
 | `/work` | Responsive masonry, 7 filters, 10 labeled demo concepts, hover-to-play video previews, complete modal details, skeleton/fallback states |
 | `/about` | About statement, 5 creative skills, Adobe tool showcase, **illustrative** journey/timeline and behind-the-scenes art |
+| `/ai-technology` | Interactive AI toolkit, video annotation demo, draggable image-generation workflow, and three AI-generated films |
 | `/services` | Six services with deliverables/format/indicative turnaround, Brief→Edit→Review→Deliver process, FAQ and quote CTA |
 | `/contact` | 3D envelope fallback, 5-field validated inquiry, explicit consent, server-side API, optional real Resend sending, configurable direct contact channels |
 
@@ -47,7 +48,7 @@ npm start
 
 ## Release / SEO setup
 
-The canonical origin is `https://www.kaviarasu.studio/`, defined in `lib/seo.ts`. Production builds expose all five pages in `/sitemap.xml` and allow crawlers to reach public pages and assets. Vercel Preview and development builds use `noindex` and block crawling in `/robots.txt`. `NEXT_PUBLIC_SITE_URL` is an optional allowed origin for contact form submissions. On Vercel, it can be set to `https://www.kaviarasu.studio` in Production.
+The canonical origin is `https://www.kaviarasu.studio/`, defined in `lib/seo.ts`. Production builds expose all six pages in `/sitemap.xml` and allow crawlers to reach public pages and assets. Vercel Preview and development builds use `noindex` and block crawling in `/robots.txt`. `NEXT_PUBLIC_SITE_URL` is an optional allowed origin for contact form submissions. On Vercel, it can be set to `https://www.kaviarasu.studio` in Production.
 
 The project includes:
 
@@ -56,7 +57,7 @@ The project includes:
 - Route-specific descriptions, canonical URLs, social metadata, and linked **Person, WebSite, and WebPage JSON-LD** on the homepage.
 - The contact page and structured data share the configured `NEXT_PUBLIC_YOUTUBE_URL`. A direct seller profile in `NEXT_PUBLIC_FIVERR_URL` can also appear in `sameAs`.
 - Default security headers (`nosniff`, frame protection, restricted browser feature permissions and conservative referrer policy).
-- Route fade transitions with reduced-motion opt-out; desktop-only motion cursor; Lenis smooth scroll; navigation announcements, keyboard focus and accessible error boundaries.
+- Route fade transitions with reduced-motion opt-out, a desktop-only motion cursor, brief mouse-wheel easing on desktop, native touch scrolling, navigation announcements, keyboard focus and accessible error boundaries.
 
 The OG images are real image assets in the ZIP, not remotely fetched at runtime. To redesign them, edit `scripts/generate-opengraph.py` and run it with Python + Pillow. **No font files are redistributed.**
 
@@ -98,7 +99,7 @@ The API performs client/server validation, field allowlisting, payload size limi
 
 - [ ] Run `npm install` on Node 22+ and commit the resulting `package-lock.json`.
 - [ ] Run `npm run qa` with exit code 0; resolve **all** build/typecheck/lint errors.
-- [ ] Launch a real production build (`npm run build && npm start`) and test all five routes, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, social preview tags and `/api/contact`.
+- [ ] Launch a real production build (`npm run build && npm start`) and test all six routes, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, social preview tags and `/api/contact`.
 - [ ] Test 320px, 375px, 768px, 1024px, 1440px, and 4K widths, in both desktop and mobile browsers.
 - [ ] Navigate only by keyboard; check modals for trapped focus/return focus, arrow controls, skip link, form validation, error messages and a reduced-motion environment.
 - [ ] Verify actual stock video sources/owned assets work in all target browsers; ensure no copyrighted content is shown without permission.
@@ -111,7 +112,7 @@ The API performs client/server validation, field allowlisting, payload size limi
 ## Incremental history
 
 1. Foundation, tokens, layouts, five routes.
-2. Shared UI components, navigation/footer, cursor/Lenis.
+2. Shared UI components, navigation, footer, and cursor.
 3. Cinematic home and lazy R3F clapperboard.
 4. Filterable work gallery, video previews, project detail modal.
 5. About and Services editorial pages.

@@ -10,23 +10,25 @@ const routes = [
   ["", "app"],
   ["work", "app/(marketing)/work"],
   ["about", "app/(marketing)/about"],
+  ["ai-technology", "app/(marketing)/ai-technology", "app"],
   ["services", "app/(marketing)/services"],
   ["contact", "app/(marketing)/contact"],
 ];
-const assets = [];
-for (const [route, directory] of routes) {
+const assets = new Set();
+for (const [route, directory, previewDirectory = directory] of routes) {
   const page = route ? `${directory}/page.tsx` : "app/(marketing)/page.tsx";
   assert(existsSync(join(root, page)), `Missing page: ${page}`);
   assert(read(page).includes("pageMetadata("), `SEO metadata missing from ${page}`);
   for (const file of ["opengraph-image.png", "twitter-image.png"]) {
-    const path = join(root, directory, file);
-    assert(existsSync(path), `Missing ${directory}/${file}`);
+    const path = join(root, previewDirectory, file);
+    if (assets.has(path)) continue;
+    assert(existsSync(path), `Missing ${previewDirectory}/${file}`);
     const data = readFileSync(path);
     assert(data.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")), `${file} isn't PNG`);
     const width = data.readUInt32BE(16), height = data.readUInt32BE(20);
     assert(width === 1200 && height === 630, `Unexpected image dimensions: ${relative(root, path)} = ${width}x${height}`);
     assert(data.length < 5_000_000, `Share artwork too large: ${path}`);
-    assets.push(relative(root, path));
+    assets.add(path);
   }
 }
 for (const file of ["app/sitemap.ts", "app/robots.ts", "app/manifest.ts", "app/icon.png", "app/favicon.ico", "app/apple-icon.png", "app/(marketing)/error.tsx", "app/global-error.tsx", "components/motion/PageTransition.tsx", "components/motion/ScrollProgress.tsx", "components/motion/RouteAnnouncer.tsx"]) {
@@ -73,4 +75,4 @@ for (const file of sources) {
     imageRefs++;
   }
 }
-console.log(`Step 7 QA passed: 5 routes, ${assets.length} social previews (1200×630), ${importsChecked} local imports, ${imageRefs} image references and release metadata.`);
+console.log(`Step 7 QA passed: ${routes.length} routes, ${assets.size} social previews (1200×630), ${importsChecked} local imports, ${imageRefs} image references and release metadata.`);

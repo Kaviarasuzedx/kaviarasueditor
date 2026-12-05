@@ -179,7 +179,11 @@
 }
 
 /* Step 7: keyboard anchors and reduced-flash navigation polish */
-html { scroll-padding-top: 6.5rem; }
+html {
+  scrollbar-gutter: stable;
+  scroll-padding-top: 6.5rem;
+}
+html:has(dialog[open]) { overflow: hidden; }
 main:focus { outline: none; }
 :where(section[id], article[id]) { scroll-margin-top: 6.5rem; }
 @media (prefers-contrast: more) {
@@ -191,15 +195,15 @@ main:focus { outline: none; }
   header, footer { position: static !important; }
 }
 
-/* Give adjacent sections overlapping entry and exit motion as the page scrolls. */
+/* Bring adjacent sections into focus as they enter and leave the viewport. */
 @keyframes section-enter {
-  from { scale: 0.975; filter: blur(4px); opacity: 0.82; }
+  from { scale: 0.975; filter: blur(clamp(1px, 0.25vw, 4px)); opacity: 0.82; }
   to { scale: none; filter: none; opacity: 1; }
 }
 
 @keyframes section-exit {
   from { scale: none; filter: none; opacity: 1; }
-  to { scale: 0.975; filter: blur(4px); opacity: 0.82; }
+  to { scale: 0.975; filter: blur(clamp(1px, 0.25vw, 4px)); opacity: 0.82; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {

@@ -29,7 +29,7 @@ export default function ContactPage() {
         <div className="site-container relative grid min-h-[620px] items-center gap-12 pb-12 pt-20 lg:grid-cols-12 lg:gap-7 lg:pb-20 lg:pt-24">
           <div className="lg:col-span-7 lg:row-start-1">
             <Reveal delay={0.08}>
-              <p className="eyebrow">05 / Say hello</p>
+              <p className="eyebrow">Say hello</p>
               <h1 id="contact-heading" className="display-title mt-5 max-w-[790px] text-[clamp(3.5rem,7.5vw,7.5rem)]">
                 You have a story.<br />
                 <span className="text-gradient">Let&apos;s give it</span><br />

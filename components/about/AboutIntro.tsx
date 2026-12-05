@@ -10,7 +10,7 @@ export function AboutIntro() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_47%,rgba(255,184,0,.11),transparent_48%)]" aria-hidden="true" />
       <div className="site-container relative grid items-center gap-x-12 gap-y-8 pb-9 pt-14 lg:grid-cols-12 lg:pb-12 lg:pt-20">
         <div className="lg:col-span-7">
-          <Reveal><Badge tone="accent" dot>02 / A little about me</Badge></Reveal>
+          <Reveal><Badge tone="accent" dot>A little about me</Badge></Reveal>
           <Reveal delay={0.08} className="max-w-[830px] [container-type:inline-size]">
             <h1 id="about-title" className="display-title mt-6 text-[length:min(clamp(3rem,7.4vw,7.75rem),14.65cqi)] leading-[1.02] sm:mt-7">
               An editor.<br />

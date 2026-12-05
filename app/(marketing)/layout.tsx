@@ -9,8 +9,9 @@ import { RouteAnnouncer } from "@/components/motion/RouteAnnouncer";
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return (
-    <SmoothScroll>
+    <>
       <Navbar />
+      <SmoothScroll />
       <ScrollProgress />
       <main id="main-content" tabIndex={-1}>
         <PageTransition>{children}</PageTransition>
@@ -18,6 +19,6 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       <Footer />
       <Cursor />
       <RouteAnnouncer />
-    </SmoothScroll>
+    </>
   );
 }

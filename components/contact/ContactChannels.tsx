@@ -14,8 +14,6 @@ const socialLinks = [
 ];
 
 const moreLinks = [
-  { label: "YouTube", url: safeSocialUrl(contactLinks.youtube) },
-  { label: "Fiverr", url: safeSocialUrl(contactLinks.fiverr) },
   { label: "GitHub", url: safeSocialUrl(contactLinks.github) },
 ].filter(({ url }) => url !== null);
 

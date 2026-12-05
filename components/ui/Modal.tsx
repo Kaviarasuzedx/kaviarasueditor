@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from "react";
-import { useLenis } from "lenis/react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,14 +16,6 @@ type ModalProps = {
 export function Modal({ open, onClose, title, children, className }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const lenis = useLenis();
-
-  useEffect(() => {
-    if (!open || !lenis) return;
-
-    lenis.stop();
-    return () => lenis.start();
-  }, [lenis, open]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -59,7 +50,6 @@ export function Modal({ open, onClose, title, children, className }: ModalProps)
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      data-lenis-prevent
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={onBackdropClick}
       className={cn("w-[min(92vw,840px)] max-h-[88dvh] overflow-y-auto overscroll-y-contain rounded-card border border-white/15 bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm", className)}

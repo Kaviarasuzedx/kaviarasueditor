@@ -19,7 +19,7 @@ export function ServicesIntro() {
     <section className="noise-overlay relative isolate overflow-hidden border-b border-stroke pb-12 pt-16 sm:pb-16 sm:pt-20" aria-labelledby="services-title">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_88%_42%,rgba(255,184,0,.11),transparent_48%)]" aria-hidden="true" />
       <div className="site-container relative">
-        <Reveal><Badge tone="accent" dot>03 / What I can make for you</Badge></Reveal>
+        <Reveal><Badge tone="accent" dot>What I can make for you</Badge></Reveal>
         <div className="mt-9 grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-8" delay={.08}>
             <h1 id="services-title" className="display-title text-[clamp(3rem,7.65vw,8.3rem)]">

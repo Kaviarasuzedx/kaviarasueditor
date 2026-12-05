@@ -158,7 +158,7 @@ export function ContactForm() {
       </div>
 
       <div className="mt-6">
-        <Textarea label="Tell me about your project" id="message" name="message" required rows={7} className="resize-none overflow-y-auto" data-lenis-prevent maxLength={2500} value={values.message} onChange={(event: ChangeEvent<HTMLTextAreaElement>) => update("message", event.target.value)} onBlur={() => blur("message")} error={errors.message} placeholder="What's the idea? Who's the audience? Timeline, references, deliverables…" disabled={status === "sending"} />
+        <Textarea label="Tell me about your project" id="message" name="message" required rows={7} className="resize-none overflow-y-auto overscroll-y-contain" maxLength={2500} value={values.message} onChange={(event: ChangeEvent<HTMLTextAreaElement>) => update("message", event.target.value)} onBlur={() => blur("message")} error={errors.message} placeholder="What's the idea? Who's the audience? Timeline, references, deliverables…" disabled={status === "sending"} />
         <p className="mt-2 text-right text-xs tabular-nums text-muted">{values.message.length.toLocaleString("en-IN")} / 2,500</p>
       </div>
 

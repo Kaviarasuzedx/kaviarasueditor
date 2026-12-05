@@ -11,7 +11,7 @@ export function isIndexableDeployment(): boolean {
     (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
 }
 
-export const pages = ["/", "/work", "/about", "/services", "/contact"] as const;
+export const pages = ["/", "/work", "/about", "/ai-technology", "/services", "/contact"] as const;
 
 const xHandle = /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/([\w]{1,15})\/?$/i.exec(safeSocialUrl(contactLinks.x) ?? "")?.[1];
 
